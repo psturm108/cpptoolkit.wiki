@@ -72,13 +72,26 @@ This function is only used for Socket (Network IO) communication and uses the `c
 
 `virtual inline buffer<u8>* readin()`
 
+Read in all available data on the descriptor and place it into a buffer object which will be returned.
+
 `virtual inline int available()`
+
+Determine the amount of bytes available to be read on the descriptor. This uses an `ioctl`.
 
 `virtual inline s64 size()`
 
+Determine the amount of bytes available to be read on the descriptor. This uses `fstat`
+
 `virtual inline s64 preallocate(s64 s)`
+
+Uses `fallocate64` to preallocate a number of bytes on the specific descriptor. 
 
 `virtual handle add_watch(u32 flags=(IN_CREATE,IN_DELETE,IN_MODIFY ))`
 
+Creates a file system watcher using inotify subsystem
+
+`virtual inline int handle::rem_watch(const handle& h)`
+
+Destroys a file system watcher using inotify subsystem
 
 ## Asynchronous IO
